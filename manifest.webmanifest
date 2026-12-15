@@ -1,0 +1,37 @@
+{
+ "name": "Northwestern Cagayan GIS",
+ "short_name": "Northwestern Cagayan GIS",
+ "description": "GIS and crime mapping for six municipalities in northwestern Cagayan. Cagayan State University.",
+ "id": "./index.html",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#FFFFFF",
+ "theme_color": "#EEF2F8",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

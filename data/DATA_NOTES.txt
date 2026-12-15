@@ -1,0 +1,79 @@
+NORTHWESTERN CAGAYAN GIS - DATA NOTES
+
+Crime records (data/crime/2022.js ... 2025.js)
+- Each record has barangay, date, time, stage of felony and offense. There are no coordinates, so the map shows
+  figures per barangay, not exact incident locations.
+- Counts are raw numbers of recorded crimes. They are not crime rates (no population data is loaded).
+
+Geographic data (data/geo-data.js; GeoJSON copies are in data/source/)
+- Roads, rivers, coastline and landmarks: (c) OpenStreetMap contributors, Open Database License (ODbL).
+- Buildings: the 3,196 simplified building blocks were converted to a grid of squares (25, 75, 150 and 400 m cells)
+  so the map stays fast. The grid shows where built-up areas are; it is not a footprint map.
+- Barangay boundaries: now the exact polygons from the official file PH_Adm4_BgySubMuns (PSA codes), for all six municipalities. Converted from UTM zone 51 metres to lon/lat. Data keys: "brgy" (Abulug, 20, linked to the crime records by name) and "nb" (the other five towns, 106). Copies are in data/source/. The older reconstructed Abulug polygons are kept as data/source/barangays-abulug-old-reconstructed.geojson.
+- Missing places on the map do not prove a facility does not exist; OSM coverage is incomplete.
+
+Neighbouring municipalities (data/source/municipalities.geojson)
+- Sanchez Mira, Pamplona, Santa Praxedes, Claveria and Ballesteros are drawn as outlines only, from an OpenStreetMap export
+  (c) OpenStreetMap contributors, ODbL. These are municipal polygons (admin level 6). The export holds no barangay or purok
+  polygons for these towns, so none are drawn. Their outlines include municipal waters, so the northern edges run out to sea.
+- Abulug itself keeps its own mapped land outline, barangays, roads and crime data.
+
+Neighbouring towns, detail layer (geo-data.js key "nd")
+- Roads (main, secondary, local), rivers and streams, lakes and ponds, the coastline, and village and sitio names for Sanchez Mira, Pamplona, Santa Praxedes, Claveria and Ballesteros, taken from the BBBike Cagayan GeoPackage (OpenStreetMap, ODbL).
+- Barangay and purok boundaries are not in OpenStreetMap for these towns, so only their names are shown, as points.
+- Sea and land are split with the OpenStreetMap coastline; municipal waters are tinted as sea.
+
+Update for six municipalities
+- Abulug's border on the map is now the OpenStreetMap border (data key "nbr"), cut at the coastline for land and tinted as sea beyond it. The older land-only outline is still used to fit the opening view and to build the heat surface.
+- The detail layer "nd" now also holds named landmarks and a building grid for the five new towns, built from the same BBBike Cagayan GeoPackage (OpenStreetMap, ODbL).
+- Building squares for the five new towns: each square is darker when the buildings in it cover more ground. This is a guide to built-up areas, not a building count.
+- Municipality facts (land area, total area with municipal waters, buildings mapped, roads mapped) are measured from this data and are estimates.
+See README.md for every feature.
+
+Gap-free borders (latest)
+- The official barangay file (PH_Adm4_BgySubMuns) is the authority for borders. Hairline gaps between barangays were closed and barangays were extended up to 400 m to reach the OpenStreetMap coastline. Parts out at sea were cut. Municipality outlines (key "nbr") are the outer edge of the barangays, so they match exactly.
+- Built on a 10 m grid, then vectorised with shared edges and very lightly smoothed (about 10 m at most). Every barangay area stays within 25% of the area in the official file.
+- The OpenStreetMap municipality borders are no longer used for the outline. They disagree with the official file: about 38 km2 in Sanchez Mira and 17 km2 in Santa Praxedes are claimed by OpenStreetMap but have no barangay in the official file.
+- Roads, rivers, water, buildings, landmarks and sitio names (key "nd") were rebuilt for the new municipality footprints. Sitio names that repeat a barangay name are hidden.
+
+Borders and water drawing (latest)
+- Key "bl" in geo-data.js holds each barangay border line once (shared edges are not repeated). The map draws these dashed.
+- River centre lines that sit inside a river polygon are hidden by the map when it loads. Streams are drawn only when zoomed in.
+- Roads and water in key "nd" are cut so they never repeat what Abulug's own layer already draws.
+
+Terrain style (latest)
+- data/terrain-data.js holds land cover polygons (farmland and orchards, grass, scrub, forest and woods, wetland, sand and beach, built-up areas) for the six municipalities, taken from the BBBike Cagayan GeoPackage (OpenStreetMap, ODbL) and simplified to about 7 m. It is drawn on land only, under rivers, roads and borders, so barangay and municipality borders are unchanged.
+- It is land cover, not elevation or satellite imagery. Neither GeoPackage has height or photo data.
+- Turn it on or off in Layers > Appearance > Terrain colours. The choice is remembered on the device.
+
+Real buildings and speed (latest)
+- The grid squares are gone (the "grid" keys were removed from geo-data.js). data/buildings-data.js holds 49,961 real building footprints inside the six municipalities, from the BBBike Cagayan GeoPackage (OpenStreetMap, ODbL), simplified to about 0.5 m and split into 0.02 degree tiles. They draw from about zoom 13.2 and closer.
+- Speed: the base map (land, terrain, water, buildings, roads) is painted once into an off-screen picture that is 25% larger than the screen on each side. Dragging only moves that picture, and it is painted again when you drag past its edge or when zooming settles. Heat, borders, names and crime symbols are still drawn live on top.
+
+Quick options and isolate (latest)
+- A small panel on the right of the map has check boxes for Brgy borders, Brgy names, Landmarks, Roads and Side streets and tracks. They are the same switches as in Layers, so both stay in step.
+- Below them, a boxed group: Show all, then Santa Praxedes, Claveria, Sanchez Mira, Pamplona, Abulug, Ballesteros. Ticking one shows only that municipality (land, terrain, buildings, roads, borders, names, landmarks, heat and taps) and zooms to it. Ticking Show all brings all six back.
+
+Start-up defaults (latest)
+- The map opens fitted to all six municipalities, in Map only view, with Map options closed. Defaults: Brgy borders, Brgy names and Landmarks on; Roads and Side streets and tracks off; Show all selected.
+- Map options stays at the far right edge. When the details card opens, it sits to the left of Map options.
+
+Crime records for all six municipalities (latest)
+- data/crime/2022.js to 2025.js now hold 1,192 records: Abulug 270, Ballesteros 264, Claveria 274, Pamplona 182, Sanchez Mira 178, Santa Praxedes 24. Each record has a municipal field.
+- Sources: Abulug (already in the project), Ballesteros from the four CSU PDFs, Claveria from 2022.xlsx to 2025.xlsx (matches the TOTAL line in each sheet), Pamplona from Book2.xlsx, Santa Praxedes from the four incidentrep files (only rows marked as crime), Sanchez Mira from 2022-2025SANCHEZ.xlsx.
+- Sanchez Mira's sheet is free text. "RIR" was written out as Reckless Imprudence Resulting, "Viol of RA/PD number" was changed to the official name of that law, and "Frustrated" in the name became the stage. Its records have no stage of felony otherwise, so they show as "Stage not stated". Two belated cases name no barangay, so they count in the totals but are not placed on a barangay. Three cases carry a 2021 date inside the 2022 sheet and are kept in 2022 as the sheet has them, left out of the month chart.
+- Pamplona (Book2) and Santa Praxedes 2025 have no stage column, so those show as "Stage not stated" too.
+- A barangay is now identified by municipality and name, because names like Santa Cruz and Centro I repeat across towns.
+
+Update: crime filter, new heat map, light map only (latest)
+- Intro screen, the PNP seal and dark mode are gone. The map opens fitted to all six municipalities.
+- Heat map: each barangay is coloured by its own count (exact border). The old version blurred counts over 650 m, so a hot barangay coloured its neighbours and its colour depended on its area.
+- Crime filter: D.setCrimeFilter(names) keeps only those crimes in every number (D.SETS). The unfiltered numbers stay in D.RAW. Municipality changes reset it.
+- The cached base picture is repainted at once while the view moves (wider margin) and again sharp when it stops, so no empty chunks appear when zooming out.
+- App icons were regenerated from the municipality outlines (the old ones were broken).
+- Checks run: 420 combinations of view, municipality, crime filter and year; every barangay card for every year; no errors.
+
+Update: speed and heat map (latest)
+- Heat map is the soft weather-forecast surface again (the look of the first Abulug GIS), now for all six municipalities. Colour = the barangay's crime count, softened about 500 m. Built from a 70 m grid with a fast three-pass box blur (about 125 ms for all years) and drawn as one picture.
+- Lag: panel backdrop blur removed; circle glow (shadowBlur) removed; borders, village names and landmarks are in a second cached picture; the heat is one picture; per-frame JS work in the pan test fell from 2 to 4.7 ms to 0.02 to 1.5 ms. The pictures are repainted in a lighter version while the view moves.
+- The map opens with the insights panel closed. In Circles view the legend card is only the crime search box.
